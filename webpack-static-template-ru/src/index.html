@@ -3,11 +3,46 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="./img/webpack.svg" type="image/svg+xml" />
-    <title><%= htmlWebpackPlugin.options.title %></title>
+    <title>Услуги и сервисы - CPS</title>
   </head>
   <body>
-    <img src="./img/webpack.svg" alt="Логотип Webpack" width="200" />
-    <h3>Добро пожаловать в стартовый шаблон Webpack 5</h3>
+    <header class="header">
+      <div class="header__left">
+        <button class="header__burger" type="button" aria-label="Open-menu">
+          <img src="./img/icon-burger.svg" alt="burger-button" />
+        </button>
+        <span class="header__divider header__divider--tablet"></span>
+        <a class="header__logo" href="index.html">
+          <img src="./img/CPS-logo.svg" alt="Logo" />
+        </a>
+      </div>
+      <span class="header__divider header__divider--mobile"></span>
+      <div class="header__right">
+        <div class="header__contacts">
+          <button class="header__call" type="button" aria-label="Call">
+            <img src="./img/icon-call.svg" alt="Call-button" />
+          </button>
+          <button class="header__chat" type="button" aria-label="Open chat">
+            <img src="./img/icon-chat.svg" alt="Chat-button" />
+          </button>
+          <button class="header__profile" type="button" aria-label="Profile">
+            <img src="./img/icon-profile.svg" alt="Profile-button" />
+          </button>
+        </div>
+        <span class="header__divider header__divider--tablet"></span>
+        <div class="header__actions">
+          <button class="header__repair" type="button" aria-label="Repair">
+            <img src="./img/icon-settings.svg" alt="Repair-button" />
+          </button>
+          <button
+            class="header__check-status"
+            type="button"
+            aria-label="Check status"
+          >
+            <img src="./img/icon-search.svg" alt="Check status-button" />
+          </button>
+        </div>
+      </div>
+    </header>
   </body>
 </html>

@@ -1,14 +1,27 @@
 // Every block file loads the variables it uses: @use is file-scoped
 @use '../variables' as vars;
 
-body {
-  padding: 1rem;
+* {
+  box-sizing: border-box;
+  padding: 0;
   margin: 0;
-  font-family: Comic, sans-serif;
+}
+
+body {
+  font-family: 'TT Lakes', Arial, sans-serif;
   background-color: vars.$background;
   color: vars.$text;
 }
 
-h3 {
-  color: vars.$accent;
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
 }

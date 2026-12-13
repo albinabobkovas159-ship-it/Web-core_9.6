@@ -1,0 +1,62 @@
+@use '../variables' as vars;
+@use '../mixins' as m;
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 88px;
+  border-bottom: 1px solid vars.$border-accent;
+  background-color: vars.$background-secondary;
+
+  &__burger,
+  &__repair {
+    margin: 16px;
+  }
+
+  &__left,
+  &__right {
+    display: flex;
+    align-items: center;
+  }
+
+  &__check-status {
+    margin: 16px 16px 16px 0;
+  }
+
+  &__divider {
+    width: 2px;
+    height: 32px;
+    background-color: vars.$divider;
+
+    &--tablet {
+      display: none;
+    }
+  }
+
+  &__contacts {
+    display: none;
+  }
+
+  @include m.media(768px) {
+    &__divider {
+      &--mobile {
+        display: none;
+      }
+      &--tablet {
+        display: block;
+        margin: 0 16px 0 0;
+      }
+    }
+    &__contacts {
+      display: flex;
+      align-items: center;
+      margin-right: 16px;
+      gap: 16px;
+    }
+  }
+
+  @include m.media(1120px) {
+    display: none;
+  }
+}
