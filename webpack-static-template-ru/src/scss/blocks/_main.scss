@@ -1,0 +1,52 @@
+@use '../variables' as vars;
+@use '../mixins' as m;
+
+.main {
+  &__title {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 40px;
+    color: vars.$text;
+    letter-spacing: -0.6px;
+    padding-left: 10px;
+    border-left: 4px solid vars.$accent;
+  }
+  &__actions {
+    display: none;
+  }
+  &__top {
+    padding-top: 24px;
+  }
+  @include m.media(768px) {
+    &__title {
+      padding-left: 20px;
+    }
+  }
+  @include m.media(1120px) {
+    &__title {
+      padding-left: 30px;
+    }
+    &__actions {
+      display: flex;
+      justify-content: flex-end;
+    }
+    &__repair,
+    &__check-status {
+      display: flex;
+      align-items: center;
+      margin-right: 16px;
+    }
+    &__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 42px 0 8px;
+    }
+    &__icon {
+      margin-left: 8px;
+    }
+    &__top {
+      padding-top: 0;
+    }
+  }
+}
