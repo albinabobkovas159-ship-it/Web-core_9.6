@@ -1,0 +1,124 @@
+@use '../variables' as vars;
+@use '../mixins' as m;
+
+.heading {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 16px;
+  background: linear-gradient(
+    to right,
+    vars.$background,
+    vars.$background-secondary
+  );
+
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.2px;
+  color: vars.$text-secondary;
+  border-top: 1px solid vars.$border-accent;
+
+  @include m.media(768px) {
+    padding: 16px 0 16px 24px;
+  }
+
+  @include m.media(1120px) {
+    padding: 16px 0 16px 32px;
+  }
+}
+
+.brands {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+
+  &__swiper {
+    height: 90px;
+    gap: 16px;
+    margin: 16px;
+  }
+
+  &__button {
+    width: 240px;
+    height: 72px;
+  }
+
+  &__show-all {
+    display: none;
+  }
+
+  &__show-all.expanded .brands__arrow {
+    transform: rotate(180deg);
+  }
+
+  @media (max-width: 767px) {
+    &__button:nth-child(n + 10) {
+      display: none;
+    }
+  }
+
+  @include m.media(768px) {
+    &__swiper {
+      display: grid;
+      grid-template-columns: repeat(3, 224px);
+      height: auto;
+      margin: 24px 0 0 24px;
+      column-gap: 24px;
+      row-gap: 16px;
+    }
+
+    &__button {
+      width: 224px;
+    }
+
+    &__show-all {
+      display: flex;
+      margin: 24px 0 0 24px;
+      gap: 8px;
+    }
+
+    &__text {
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 24px;
+      letter-spacing: -0.2px;
+      color: vars.$text;
+    }
+
+    &__button:nth-child(n + 7) {
+      display: none;
+    }
+
+    &__swiper.expanded .brands__button {
+      display: flex;
+    }
+  }
+
+  @include m.media(1120px) {
+    &__swiper {
+      display: grid;
+      grid-template-columns: repeat(4, 240px);
+      height: auto;
+      margin: 24px 0 0 32px;
+    }
+
+    &__button {
+      width: 240px;
+    }
+
+    &__button:nth-child(n + 7) {
+      display: flex;
+    }
+
+    &__button:nth-child(n + 9) {
+      display: none;
+    }
+  }
+}
+
+@media (min-width: 768px) {
+  .swiper-pagination {
+    display: none;
+  }
+}

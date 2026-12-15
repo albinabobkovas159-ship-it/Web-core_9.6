@@ -1,2 +1,97 @@
 @use '../variables' as vars;
 @use '../mixins' as m;
+
+.about {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  margin-bottom: 24px;
+
+  &__content {
+    max-height: 90px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 18px;
+    letter-spacing: 0.2px;
+    overflow: hidden;
+    color: vars.$text;
+  }
+
+  &__body {
+    margin: 24px 16px 16px 16px;
+  }
+
+  &__read-more {
+    display: flex;
+    align-items: center;
+    margin-top: 16px;
+    height: 24px;
+    width: 132px;
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  &__icon {
+    height: 24px;
+    width: 24px;
+    transition: transform 0.3s;
+  }
+
+  &__image {
+    width: 100%;
+  }
+
+  @include m.media(768px) {
+    flex-direction: row;
+    margin: 32px 24px;
+
+    &__content {
+      max-height: 160px;
+    }
+
+    &__read-more {
+      margin-top: 10px;
+    }
+
+    &__body {
+      margin: 0 48px 0 0;
+    }
+
+    &__image {
+      height: 208px;
+      border-radius: 5px;
+    }
+  }
+
+  @include m.media(1120px) {
+    margin: 7px 28px 51px 34px;
+
+    &__content {
+      display: flex;
+      width: 490px;
+      margin: 0;
+      line-height: 20px;
+    }
+
+    &__body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    &__read-more {
+      margin: 12px 0 0 0;
+    }
+
+    &__image {
+      height: auto;
+    }
+  }
+
+  &__content--expanded {
+    max-height: none;
+  }
+
+  &__icon--rotated {
+    transform: rotate(180deg);
+  }
+}
