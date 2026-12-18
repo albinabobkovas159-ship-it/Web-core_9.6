@@ -1,4 +1,4 @@
 import './about.js'
-import './brands.js'
-import './devices.js'
+import './swiper.js'
+import './show-all.js'
 import '../scss/style.scss'

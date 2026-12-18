@@ -1,0 +1,49 @@
+@use '../variables' as vars;
+@use '../mixins' as m;
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid vars.$border-accent;
+  text-align: center;
+  font-size: 14px;
+  color: vars.$text-secondary;
+  font-weight: 500;
+  line-height: 16px;
+  opacity: 0.72;
+
+  &__copyright {
+    margin: 16px;
+  }
+
+  &__privacy-link {
+    margin-bottom: 16px;
+  }
+
+  &__disclaimer {
+    margin-bottom: 16px;
+  }
+
+  @include m.media(768px) {
+    flex-direction: row;
+    gap: 35px;
+
+    &__copyright {
+      text-align: left;
+      margin: 32px 0 41px 24px;
+      flex: 1;
+    }
+
+    &__privacy-link {
+      text-align: center;
+      margin: 32px 0 24px 0;
+      flex: 1;
+    }
+
+    &__disclaimer {
+      text-align: right;
+      margin: 32px 24px 41px 0;
+      flex: 1;
+    }
+  }
+}

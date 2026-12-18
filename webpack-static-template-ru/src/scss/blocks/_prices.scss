@@ -1,0 +1,202 @@
+@use '../variables' as vars;
+@use '../mixins' as m;
+
+.prices {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  color: vars.$text;
+
+  @media (min-width: 768px) {
+    .swiper-pagination {
+      display: none;
+    }
+  }
+
+  &__table {
+    display: none;
+  }
+
+  &__mobile {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  &__swiper {
+    height: 250px;
+  }
+
+  &__card {
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    padding: 16px;
+    width: 260px;
+    height: 200px;
+    background-color: vars.$background-secondary;
+    border: 1px solid vars.$divider;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: -0.2;
+    color: vars.$text;
+    gap: 16px;
+    margin: 16px 0 0 8px;
+  }
+
+  &__label {
+    color: vars.$text-secondary;
+    font-weight: 500;
+    font-size: 14px;
+    opacity: 0.72;
+    line-height: 16px;
+  }
+
+  &__value {
+    color: vars.$text;
+    line-height: 18px;
+    letter-spacing: 0.2px;
+  }
+
+  &__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 4px 4px 12px;
+    color: vars.$background-secondary;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: -0.15px;
+    position: absolute;
+    align-self: flex-end;
+    top: 152px;
+    height: 32px;
+    width: 119px;
+    background-color: vars.$button;
+    border-radius: 20px;
+    cursor: pointer;
+  }
+
+  &__info {
+    margin: 16px 16px 40px 16px;
+  }
+
+  &__note {
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.2px;
+    padding-bottom: 20px;
+  }
+
+  &__offer {
+    text-align: left;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: -0.2px;
+
+    &::after {
+      content: '';
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: url('../img/arrow4.svg') no-repeat center;
+      background-size: contain;
+      margin-left: 8px;
+    }
+  }
+
+  @include m.media(768px) {
+    &__mobile {
+      display: none;
+    }
+
+    &__table {
+      display: table;
+      width: calc(100% - 48px);
+      border-collapse: separate;
+      border-spacing: 0;
+      table-layout: auto;
+      margin: 24px 31px 24px 24px;
+    }
+
+    &__thead {
+      height: 63px;
+      text-align: left;
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 16px;
+      opacity: 0.72;
+      color: vars.$text-secondary;
+    }
+
+    &__th {
+      padding: 7px 0 16px 16px;
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 16px;
+    }
+
+    &__tbody {
+      tr:first-child td:first-child {
+        border-top-left-radius: 6px;
+      }
+
+      tr:first-child td:last-child {
+        border-top-right-radius: 6px;
+      }
+
+      tr:last-child td:first-child {
+        border-bottom-left-radius: 6px;
+      }
+
+      tr:last-child td:last-child {
+        border-bottom-right-radius: 6px;
+      }
+
+      tr:not(:last-child) {
+        position: relative;
+
+        &::after {
+          content: '';
+          position: absolute;
+          bottom: 0;
+          left: 16px;
+          right: 16px;
+          height: 1px;
+          background-color: vars.$divider;
+        }
+      }
+    }
+
+    &__row {
+      height: 64px;
+    }
+
+    &__td {
+      padding: 23px 16px;
+      background-color: vars.$background-secondary;
+    }
+
+    &__button {
+      position: static;
+    }
+
+    &__info {
+      margin: 24px 24px 40px 24px;
+    }
+  }
+
+  @include m.media(1120px) {
+    &__table {
+      width: calc(100% - 64px);
+      margin: 31px 32px 32px 32px;
+    }
+
+    &__info {
+      margin: 32px 32px 50px 32px;
+    }
+  }
+}
